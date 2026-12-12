@@ -29,6 +29,13 @@ updates:
 
   - package-ecosystem: npm
     directory: /apps/gpt-image-2-app
+    # Tauri 2.13.0 uses gdk-sys 0.19, incompatible with the drag plugin's 0.18.
+    # The npm API and CLI must stay aligned with the Rust crate.
+    ignore:
+      - dependency-name: "@tauri-apps/api"
+        versions: ["2.13.0"]
+      - dependency-name: "@tauri-apps/cli"
+        versions: ["2.13.0"]
     groups:
       vite:
         patterns:
