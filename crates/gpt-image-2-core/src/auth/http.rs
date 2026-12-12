@@ -7,6 +7,10 @@ pub(crate) fn http_client_builder() -> reqwest::blocking::ClientBuilder {
     // musl 安装包额外引入 aws-lc 的原生构建依赖，并尊重宿主已配置的实现。
     static TLS_PROVIDER_INIT: std::sync::Once = std::sync::Once::new();
     TLS_PROVIDER_INIT.call_once(|| {
+        #[allow(
+            deprecated,
+            reason = "Keep the ring backend for musl builds until the TLS backend migration"
+        )]
         let _ = rustls::crypto::ring::default_provider().install_default();
     });
     Client::builder()
