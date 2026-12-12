@@ -22,7 +22,7 @@ gpt-image-2-core = { path = "../../../crates/gpt-image-2-core", version = "0.8.1
 gpt-image-2-runtime = { path = "../../../crates/gpt-image-2-runtime", version = "0.8.1" }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.145"
-tauri = { version = "2.0.0", features = ["protocol-asset", "image-png"] }
+tauri = { version = "~2.12.7", features = ["protocol-asset", "image-png"] }
 # Generic image decoder so `copy_image_to_clipboard` works on JPEG/WEBP/GIF
 # outputs too — `tauri::image::Image::from_bytes` only handles PNG/ICO under
 # the enabled feature set.
