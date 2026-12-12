@@ -30,8 +30,9 @@ cd "$ROOT_DIR"
 echo "waiting for cargo-dist to publish $TAG (dist-manifest.json asset; timeout ${TIMEOUT}s, poll ${INTERVAL}s)…"
 
 release_has_dist_manifest() {
+  # Read the entire list. Early exit from grep -q can send SIGPIPE to gh under pipefail.
   gh release view "$TAG" --json assets \
-    --jq '.assets[].name' 2>/dev/null | grep -qx 'dist-manifest.json'
+    --jq '.assets[].name' 2>/dev/null | grep -Fx 'dist-manifest.json' >/dev/null
 }
 
 elapsed=0
