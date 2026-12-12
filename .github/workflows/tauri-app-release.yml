@@ -485,14 +485,17 @@ jobs:
           end
           RUBY
 
-      - name: Style Homebrew cask
+      - name: Validate Homebrew cask
         run: |
           set -euo pipefail
 
           cd "$HOMEBREW_TAP_DIR"
-          brew style --cask Casks/gpt-image-2.rb
-          brew trust --cask wangnov/tap/gpt-image-2
-          brew info --cask --json=v2 Casks/gpt-image-2.rb > /dev/null
+          cask=wangnov/tap/gpt-image-2
+          brew trust --cask "$cask"
+          brew style --cask "$cask"
+          brew info --cask --json=v2 "$cask" |
+            jq -e --arg cask "$cask" --arg version "${RELEASE_TAG#v}" \
+              '.casks | length == 1 and .[0].full_token == $cask and .[0].version == $version'
 
       - name: Commit and push cask
         run: |
