@@ -298,6 +298,14 @@ pub fn run_json(argv: &[String]) -> CommandOutcome {
                 }
             }
         },
+        Err(error) if error.kind() == clap::error::ErrorKind::DisplayVersion => CommandOutcome {
+            payload: json!({"ok": true, "command": "version", "version": VERSION}),
+            exit_status: 0,
+        },
+        Err(error) if error.kind() == clap::error::ErrorKind::DisplayHelp => CommandOutcome {
+            payload: json!({"ok": true, "command": "help", "help": error.to_string()}),
+            exit_status: 0,
+        },
         Err(error) => {
             let app_error = AppError::new("invalid_command", error.to_string()).with_exit_status(2);
             let (payload, exit_status) = build_error_payload(app_error);
